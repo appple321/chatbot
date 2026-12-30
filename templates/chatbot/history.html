@@ -74,7 +74,7 @@
 
         <div class="card">
             {% if selected_session %}
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px; flex-wrap:wrap;">
                 <div>
                     <h2 style="margin-bottom:2px;">{{ selected_session.title }}</h2>
                     <div class="muted" style="font-size:0.8rem;">Started {{ selected_session.created_at|date:"Y-m-d H:i" }}</div>

@@ -1,18 +1,21 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}MIRA - Mechi Intelligent Response Assistant{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
+
 <body>
     {% if user.is_authenticated %}
     <header class="site-header">
         <div class="header-inner">
             <a href="{% url 'chat' %}" class="brand">
-                <img src="{% static 'images/mmc-logo.jpg' %}" alt="Mechi Multiple Campus logo" class="brand-logo">
+                <img src="{% static 'images/mmc-logo.jpg' %}" alt="Mechi Multiple Campus Logo">
+
                 <span class="brand-text">
                     <span class="brand-title">MIRA</span>
                     <span class="brand-sub">Mechi Intelligent Response Assistant</span>
@@ -20,11 +23,16 @@
             </a>
 
             <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
-                <a href="{% url 'chat' %}" class="nav-link {% if request.resolver_match.url_name == 'chat' %}active{% endif %}">Chat</a>
-                <a href="{% url 'courses' %}" class="nav-link {% if request.resolver_match.url_name == 'courses' %}active{% endif %}">Courses</a>
-                <a href="{% url 'history' %}" class="nav-link {% if request.resolver_match.url_name == 'history' %}active{% endif %}">History</a>
+                <a href="{% url 'chat' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'chat' %}active{% endif %}">Chat</a>
+                <a href="{% url 'courses' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'courses' %}active{% endif %}">Courses</a>
+                <a href="{% url 'history' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'history' %}active{% endif %}">History</a>
                 {% if user.is_staff or user.is_superuser %}
-                <a href="{% url 'admin_dashboard' %}" class="nav-link {% if 'admin_' in request.resolver_match.url_name %}active{% endif %}">Admin Panel</a>
+                <a href="{% url 'admin_dashboard' %}"
+                    class="nav-link {% if 'admin_' in request.resolver_match.url_name %}active{% endif %}">Admin
+                    Panel</a>
                 <a href="{% url 'admin:index' %}" class="nav-link">Django Admin</a>
                 {% endif %}
             </nav>
@@ -35,7 +43,8 @@
                     {% csrf_token %}
                     <button type="submit" class="btn btn-sm">Log out</button>
                 </form>
-                <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-expanded="false" aria-controls="main-nav">
+                <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-expanded="false"
+                    aria-controls="main-nav">
                     Menu
                 </button>
             </div>
@@ -57,4 +66,5 @@
 
     <script src="{% static 'js/chat.js' %}"></script>
 </body>
+
 </html>
